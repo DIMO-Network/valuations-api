@@ -2,7 +2,7 @@ replicaCount: 1
 image:
   repository: dimozone/valuations-api
   pullPolicy: IfNotPresent
-  tag: 196ee91
+  tag: 23cdabb
 imagePullSecrets: []
 nameOverride: ''
 fullnameOverride: ''
@@ -78,17 +78,16 @@ ports:
   - name: grpc
     containerPort: 8086
     protocol: TCP
-# Public entry on the shared Gateway (templates/httproute.yaml).
 route:
   enabled: true
   hostnames:
-  - valuations-api.dev.dimo.zone
+    - valuations-api.dev.dimo.zone
   paths:
-  - path: /
-    type: PathPrefix
+    - path: /
+      type: PathPrefix
   cors:
     allowOrigins:
-    - https://app.dev.dimo.zone
+      - https://app.dev.dimo.zone
     allowCredentials: true
 resources:
   limits:
