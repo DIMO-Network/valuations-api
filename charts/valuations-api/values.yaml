@@ -2,7 +2,7 @@ replicaCount: 1
 image:
   repository: dimozone/valuations-api
   pullPolicy: IfNotPresent
-  tag: 23cdabb
+  tag: 3280ec1
 imagePullSecrets: []
 nameOverride: ''
 fullnameOverride: ''
