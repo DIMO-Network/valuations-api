@@ -32,22 +32,14 @@ env:
   VEHICLE_NFT_ADDRESS: '0xba5738a18d83d41847dffbdc6101d37c69c9b0cf'
   IDENTITY_API_URL: http://identity-api-prod:8080/query
   TELEMETRY_API_URL: https://telemetry-api.dimo.zone/query
-ingress:
-  enabled: true
-  className: nginx
-  annotations:
-    nginx.ingress.kubernetes.io/auth-tls-secret: ingress/cf-origin-ca
-    nginx.ingress.kubernetes.io/auth-tls-verify-client: 'on'
-    nginx.ingress.kubernetes.io/enable-cors: 'true'
-    nginx.ingress.kubernetes.io/cors-allow-origin: https://app.dimo.zone
-    nginx.ingress.kubernetes.io/limit-rps: '9'
-    external-dns.alpha.kubernetes.io/hostname: valuations-api.dimo.zone
-  hosts:
-    - host: valuations-api.dimo.zone
-      paths:
-        - path: /
-          pathType: ImplementationSpecific
-  tls: []
+# Public entry on the shared Gateway (templates/httproute.yaml).
+route:
+  hostnames:
+  - valuations-api.dimo.zone
+  cors:
+    allowOrigins:
+    - https://app.dimo.zone
+    allowCredentials: true
 resources:
   limits:
     cpu: 500m

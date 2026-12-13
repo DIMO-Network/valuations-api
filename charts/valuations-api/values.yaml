@@ -78,22 +78,18 @@ ports:
   - name: grpc
     containerPort: 8086
     protocol: TCP
-ingress:
+# Public entry on the shared Gateway (templates/httproute.yaml).
+route:
   enabled: true
-  className: nginx
-  annotations:
-    nginx.ingress.kubernetes.io/auth-tls-secret: ingress/cf-origin-ca
-    nginx.ingress.kubernetes.io/auth-tls-verify-client: 'on'
-    nginx.ingress.kubernetes.io/enable-cors: 'true'
-    nginx.ingress.kubernetes.io/cors-allow-origin: https://app.dev.dimo.zone
-    nginx.ingress.kubernetes.io/limit-rps: '5'
-    external-dns.alpha.kubernetes.io/hostname: valuations-api.dev.dimo.zone
-  hosts:
-    - host: valuations-api.dev.dimo.zone
-      paths:
-        - path: /
-          pathType: ImplementationSpecific
-  tls: []
+  hostnames:
+  - valuations-api.dev.dimo.zone
+  paths:
+  - path: /
+    type: PathPrefix
+  cors:
+    allowOrigins:
+    - https://app.dev.dimo.zone
+    allowCredentials: true
 resources:
   limits:
     cpu: 250m
